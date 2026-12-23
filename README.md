@@ -31,6 +31,33 @@ has been tried by the author; check the other languages against Sarvam's support
 *listening* language selectable too (for example English in, Hindi out) would need changes in `sarvam.py`
 and `pipeline.py`.
 
+## What makes it different
+
+Built-in meeting translators (such as Google Meet's) and general translator apps are good, but they are
+tied to one platform, one plan or one vendor's defaults. VoiceBridge is built around one person speaking
+in a high-stakes meeting such as an interview:
+
+- **Works in any meeting app.** It speaks through a virtual microphone, so Meet, Zoom, Teams or any
+  other app works, and nobody needs a paid plan or to turn anything on. You are the only one who installs it.
+- **Faithful, not creative.** The translation prompt forbids adding skills, numbers or claims you did not
+  say, and forbids answering a question it hears; it only translates. Fillers and repetitions are removed.
+- **Your own vocabulary.** `context.txt` holds your job role, names and technical terms, so they are
+  spelled and translated correctly. Mixed Malayalam and English speech ("code-mix") is handled.
+- **Remembers the conversation.** Recent sentences are sent along with the new one, so "it" and "that"
+  are translated in context.
+- **You stay in control.** Tick "read before sending" to check the English and press F8 to send it, or
+  F10 to discard it. Nothing reaches the meeting until you allow it.
+- **Your voice, or a reference voice.** Speak the English in your own voice or in the voice from a
+  reference recording, made through Sarvam AI (see below).
+- **No echo loop.** The microphone is muted while the English is playing, so the app does not
+  translate its own voice.
+- **Push-to-talk or hands-free.** Hold a key, or let a pause of about a second end each sentence.
+- **Private by design.** The API key stays in your local `.env`, speech and translations are not written
+  to the log, and cloning asks for confirmation before anything is uploaded.
+- **Built for Indian languages.** Sarvam AI's models are made for Indian speech, accents and
+  code-mixing, and the language you speak is a setting (see "Other languages").
+- **Safe to try.** Without VB-CABLE it runs in test mode and plays the English on your speakers.
+
 ## Setup
 
 In a PowerShell terminal, type `.\` before the script names (`.\run.bat`).
