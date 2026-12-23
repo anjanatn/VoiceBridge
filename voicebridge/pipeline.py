@@ -38,6 +38,9 @@ class Pipeline:
         if len(samples) < audio.RATE * 0.5 or audio.is_silent(samples):
             self.emit("status", "Nothing heard. Hold the key while you speak.")
             return
+        if self.pending:
+            self.emit("status", f"The previous English was not sent ({self.config.send_key.upper()}) "
+                                "and has been replaced by your new sentence.")
         self.pending = None
         # Each job carries the cancel flag that was current when it was created.
         self._recordings.put((samples, self._cancel))

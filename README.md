@@ -71,13 +71,14 @@ in a high-stakes meeting such as an interview:
 - **No echo loop.** The microphone is muted while the English is playing, so the app does not
   translate its own voice.
 - **Push-to-talk or hands-free.** Hold a key, or let a pause of about a second end each sentence.
-- **Private by design.** The API key stays in your local `.env`, speech and translations are not written
-  to the log, and cloning asks for confirmation before anything is uploaded.
+- **Careful with your data.** The API key stays in your local `.env`, speech and translations are not
+  written to the log, and cloning asks for confirmation before uploading. Be aware that your audio, the
+  text, and your voice sample are all sent to Sarvam AI; nothing is processed fully offline.
 - **Built for Indian languages.** Sarvam AI's models are made for Indian speech, accents and
   code-mixing, and the language you speak is a setting (see "Other languages").
-- **Tested in noisy places.** The author tried it in a noisy environment and reports that it worked
-  perfectly there. This is the author's own test, not a measured benchmark; results depend on your
-  microphone, so a headset mic close to your mouth is still the best choice.
+- **Tried in noisy places.** The author tried it in a noisy environment and found it usable. That was
+  informal, not a measurement: no numbers are published yet, and results depend on your microphone,
+  so a headset mic close to your mouth is still the best choice.
 - **Safe to try.** Without VB-CABLE it runs in test mode and plays the English on your speakers.
 
 ## Setup
@@ -151,6 +152,12 @@ The code is free to read and run. It calls Sarvam AI, which is billed to your ow
   other side you are using a translator. Check that an interviewer allows it.
 - Without VB-CABLE the app runs in test mode and plays English on your speakers.
 - Your audio and text are sent to Sarvam AI for processing, and use is billed to your account.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The cloned-voice and benchmark features send audio to a third-party service;
+only use voices you have permission to copy, and tell the people you meet that a translator is in use and that
+the English voice is generated.
 
 ## Tests
 

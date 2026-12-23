@@ -2,6 +2,7 @@
 import math
 import re
 import statistics
+import unicodedata
 from collections import Counter
 
 
@@ -15,8 +16,14 @@ def edit_distance(a, b) -> int:
     return previous[-1]
 
 
+def _keep(c: str) -> bool:
+    # Marks (category M*) must stay: in Malayalam the vowel signs and the virama are marks, and
+    # dropping them would make different words look identical.
+    return c.isalnum() or c.isspace() or unicodedata.category(c).startswith("M")
+
+
 def normalise(text: str) -> str:
-    return " ".join("".join(c for c in text.lower() if c.isalnum() or c.isspace()).split())
+    return " ".join("".join(c for c in unicodedata.normalize("NFC", text.lower()) if _keep(c)).split())
 
 
 def _rate(reference: str, guess: str, unit) -> float:

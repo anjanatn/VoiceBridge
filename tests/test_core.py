@@ -129,6 +129,15 @@ class PipelineTests(unittest.TestCase):
         pipeline.wait()
         self.assertEqual(self.played, [b"wav"])
 
+    def test_replacing_an_unsent_preview_is_announced(self):
+        pipeline = self.make(*self.replies(), *self.replies())
+        pipeline.preview = True
+        pipeline.submit(tone(1))
+        pipeline.wait()
+        pipeline.submit(tone(1))
+        self.assertTrue(any("not sent" in text for kind, text in self.events if kind == "status"))
+        pipeline.wait()
+
     def test_discarded_sentence_is_never_played(self):
         pipeline = self.make(*self.replies())
         pipeline.preview = True
@@ -166,6 +175,14 @@ class EvaluationLabTests(unittest.TestCase):
         result = metrics.check_terms(["Python", "Kubernetes", "SQL"], "I use python and sql daily.")
         self.assertEqual(result["missing"], ["Kubernetes"])
         self.assertAlmostEqual(result["score"], 2 / 3)
+
+    def test_malayalam_vowel_signs_are_not_ignored(self):
+        from voicebridge.evallab import metrics
+        # Different words that differ only in a vowel sign or the virama must not score as equal.
+        self.assertGreater(metrics.cer("പണി", "പണം"), 0)
+        self.assertGreater(metrics.wer("പണി", "പണം"), 0)
+        self.assertGreater(metrics.cer("റിപ്പോർട്ട്", "റിപോർട്ട്"), 0)
+        self.assertEqual(metrics.wer("പണി", "പണി"), 0)
 
     def test_failure_analysis(self):
         from voicebridge.evallab.failures import analyse
