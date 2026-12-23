@@ -11,8 +11,8 @@ Speak Malayalam; the other people in your meeting hear English.
 1. **Mic**: you hold F9 and speak Malayalam (or turn on hands-free and just speak).
 2. **Speech to text**: your recording is sent to Sarvam AI, which writes down the Malayalam.
 3. **Translate**: Sarvam AI translates that text into English. Your job role and terms from `context.txt` help it choose the right words.
-4. **Voice**: Sarvam AI turns the English into speech. By default it is a standard voice; with a
-   cloned voice (see below) the English sounds like the speaker.
+4. **Voice**: Sarvam AI turns the English into speech. It is spoken in a cloned voice, yours or a
+   reference speaker's (see "Speak in your own voice" below).
 5. **Meeting**: the speech is played into a virtual audio cable (VB-CABLE). In Meet, Zoom or Teams you
    choose **CABLE Output** as your microphone, so the others hear the English as if you said it.
 
@@ -86,7 +86,9 @@ In a PowerShell terminal, type `.\` before the script names (`.\run.bat`).
 4. Install VB-CABLE from https://vb-audio.com/Cable/ (run the installer as administrator, then restart).
 5. In Windows sound settings, make sure your speakers and real mic are still the defaults.
 6. Run `run.bat --check`. It should say the virtual cable was found.
-7. In Meet, Zoom or Teams, set the **microphone** to **CABLE Output**. Leave the speaker as your headphones.
+7. Save a voice, because the English is spoken only in a cloned voice: run `.\run.bat --clone-voice`
+   (record yourself) or `.\run.bat --clone-voice-file speaker.wav` (see "Speak in your own voice" below).
+8. In Meet, Zoom or Teams, set the **microphone** to **CABLE Output**. Leave the speaker as your headphones.
 
 ## Use
 
@@ -107,8 +109,7 @@ how to create it. Set `OWN_VOICE_ONLY=false` to allow the standard voice again.
 Run `.\run.bat --clone-voice`, read the text aloud, and confirm the upload. Your recording is sent to
 Sarvam AI and saved as a voice on your account. To use an existing recording of the speaker instead (a clear .wav, 10-30 seconds, Malayalam is fine), run
 `.\run.bat --clone-voice-file path\to\speaker.wav`. Only use voices you have permission to copy.
-Clear `CLONE_VOICE_ID` in `.env` to go back to the
-standard voice; delete the saved voice in the Sarvam dashboard.
+To go back to the standard voice, clear `CLONE_VOICE_ID` in `.env` and set `OWN_VOICE_ONLY=false`; delete the saved voice in the Sarvam dashboard.
 
 ## Benchmarks, speed and a demo
 
