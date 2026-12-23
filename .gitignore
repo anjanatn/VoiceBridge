@@ -7,3 +7,5 @@ context.txt
 *.wav
 *.log
 samples/
+docs/benchmarks/latest.md
+docs/benchmarks/report.html

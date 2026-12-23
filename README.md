@@ -16,6 +16,21 @@ Speak Malayalam; the other people in your meeting hear English.
 5. **Meeting**: the speech is played into a virtual audio cable (VB-CABLE). In Meet, Zoom or Teams you
    choose **CABLE Output** as your microphone, so the others hear the English as if you said it.
 
+```
+VoiceBridge
+ |- Speech Recognition   (Sarvam speech-to-text)
+ |- Translation          (Sarvam chat model + your context.txt)
+ |- TTS                  (Sarvam text-to-speech, cloned voice)
+ '- Evaluation Lab       (voicebridge/evallab, run with --benchmark)
+      |- WER / CER                 speech recognition errors
+      |- chrF / BLEU               translation score against your reference English
+      |- Technical term validation required terms present in the English
+      |- Semantic consistency      model-rated meaning check (--semantic)
+      |- Latency analytics         per-stage mean / median / 95th percentile
+      |- Failure analysis          named problems with what to try
+      '- HTML evaluation report    docs/benchmarks/report.html
+```
+
 Everything is in the `voicebridge/` folder: `app.py` (window and keys), `audio.py` (recording and playback),
 `pipeline.py` (the steps above), `sarvam.py` (the Sarvam AI calls), `clone.py` (voice copying).
 
@@ -97,8 +112,10 @@ standard voice; delete the saved voice in the Sarvam dashboard.
 
 ## Benchmarks, speed and a demo
 
-- **Measure it:** `.\run.bat --benchmark samples` reports speech recognition accuracy (word and
-  character error rate), translation score and the time each stage takes on your own recordings.
+- **Evaluation Lab:** `.\run.bat --benchmark samples` (add `--semantic` for a model-rated meaning check)
+  scores your own recordings: WER and CER, chrF and BLEU, technical-term validation, latency per stage,
+  and a failure analysis, then writes an HTML report you open in a browser. The report holds your
+  recordings' text, so it is not uploaded to GitHub.
   See [docs/benchmarks/](docs/benchmarks/README.md). No results are published yet; run it on your samples.
 - **Speed:** the app logs the time of every stage per sentence, translates the next sentence while the
   last one plays, and handles long recordings and long text in parallel. Details are in the same file.

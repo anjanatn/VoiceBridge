@@ -117,6 +117,24 @@ class Sarvam:
             raise SarvamError("The translation was cut off. Please use shorter sentences.")
         return english
 
+    def judge_meaning(self, source: str, english: str, reference: str = "") -> dict:
+        """Ask the model to rate (1-5) whether the English keeps the meaning of the speech. Rough, for the Evaluation Lab."""
+        prompt = ("Rate how faithfully the English translation keeps the meaning of the spoken sentence.\n"
+                  "5 = same meaning; 3 = small facts changed or lost; 1 = wrong or invented meaning.\n"
+                  f"Spoken ({self.language}, as transcribed): {source}\n"
+                  + (f"Reference English: {reference}\n" if reference else "")
+                  + f"Translation: {english}\n"
+                  'Reply with only JSON: {"score": <1-5>, "issues": "<short reason>"}')
+        data = self._post("/v2/chat/completions", json={
+            "model": CHAT_MODEL, "temperature": 0, "max_tokens": 200,
+            "messages": [{"role": "user", "content": prompt}]})
+        text = (data["choices"][0]["message"].get("content") or "")
+        score = re.search(r'"score"\s*:\s*([1-5])', text)
+        issues = re.search(r'"issues"\s*:\s*"([^"]*)"', text)
+        if not score:
+            raise SarvamError("The meaning check gave an unreadable answer.")
+        return {"score": int(score.group(1)), "issues": issues.group(1) if issues else ""}
+
     def speak(self, text: str, speaker: str, pace: float = 1.0) -> list:
         """Return a list of WAV byte strings for the text."""
         if self.voice_id:

@@ -158,5 +158,41 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(b" ".join(clips).decode(), text)
 
 
+class EvaluationLabTests(unittest.TestCase):
+    def test_bleu_and_terms(self):
+        from voicebridge.evallab import metrics
+        self.assertGreater(metrics.bleu("I will send the report", "I will send the report"), 99)
+        self.assertLess(metrics.bleu("I will send the report", "banana"), 20)
+        result = metrics.check_terms(["Python", "Kubernetes", "SQL"], "I use python and sql daily.")
+        self.assertEqual(result["missing"], ["Kubernetes"])
+        self.assertAlmostEqual(result["score"], 2 / 3)
+
+    def test_failure_analysis(self):
+        from voicebridge.evallab.failures import analyse
+        self.assertEqual(analyse({"error": "boom"})[0][0], "api_error")
+        self.assertEqual(analyse({"said": ""})[0][0], "no_speech")
+        row = {"said": "x", "cer": 0.5, "chrf": 10, "total": 9, "stt": 1, "translate": 1, "tts": 7,
+               "terms": {"missing": ["SQL"], "found": []}, "semantic": {"score": 1, "issues": "wrong"}}
+        found = {c for c, _ in analyse(row)}
+        self.assertEqual(found, {"stt_errors", "missing_terms", "low_translation", "meaning_changed", "slow"})
+        self.assertEqual(analyse({"said": "x", "cer": 0.05, "total": 2, "stt": 1, "translate": 1, "tts": 1}), [])
+
+    def test_meaning_judge_reads_json(self):
+        reply = chat('{"score": 4, "issues": "minor wording"}')
+        self.assertEqual(Sarvam("k", Session(reply)).judge_meaning("a", "b"),
+                         {"score": 4, "issues": "minor wording"})
+
+    def test_report_escapes_text_and_handles_failures(self):
+        from voicebridge.evallab import report
+        rows = [{"name": "ok", "said": "<script>x</script>", "english": "Hi & bye", "stt": 1, "translate": 1,
+                 "tts": 1, "total": 3, "wer": 0.1, "cer": 0.05},
+                {"name": "bad", "error": "Sarvam error 500"}]
+        page = report.build(rows)
+        self.assertNotIn("<script>x", page)
+        self.assertIn("&lt;script&gt;", page)
+        self.assertIn("api_error", page)
+        report.build([{"name": "only-bad", "error": "x"}])
+
+
 if __name__ == "__main__":
     unittest.main()

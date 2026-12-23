@@ -38,6 +38,7 @@ def main() -> None:
     parser.add_argument("--clone-voice", action="store_true", help="copy your own voice")
     parser.add_argument("--clone-voice-file", metavar="WAV", help="copy the voice in a reference .wav recording")
     parser.add_argument("--benchmark", metavar="FOLDER", help="measure accuracy and delay on your recordings")
+    parser.add_argument("--semantic", action="store_true", help="in --benchmark, also ask a model to rate meaning (extra API calls)")
     parser.add_argument("--repeat", type=int, default=1, help="times to run each sample in --benchmark")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -59,7 +60,7 @@ def main() -> None:
     if args.benchmark:
         from . import benchmark
         client = Sarvam(config.api_key, voice_id=config.clone_voice_id, language=config.source_language)
-        benchmark.run(client, config, args.benchmark, args.repeat, "docs/benchmarks/latest.md")
+        benchmark.run(client, config, args.benchmark, args.repeat, "docs/benchmarks", args.semantic)
         return
     if args.clone_voice:
         from .clone import clone_voice
