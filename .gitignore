@@ -1,0 +1,8 @@
+.env
+.venv/
+.cache/
+.tmp/
+__pycache__/
+context.txt
+*.wav
+*.log
