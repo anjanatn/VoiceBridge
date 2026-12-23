@@ -129,14 +129,26 @@ class PipelineTests(unittest.TestCase):
         pipeline.wait()
         self.assertEqual(self.played, [b"wav"])
 
-    def test_replacing_an_unsent_preview_is_announced(self):
-        pipeline = self.make(*self.replies(), *self.replies())
+    def test_unsent_preview_is_kept_until_a_new_translation_replaces_it(self):
+        pipeline = self.make(*self.replies(), Response(200, {"transcript": "x"}), Response(500, {}),
+                             Response(500, {}))
+        pipeline.preview = True
+        pipeline.submit(tone(1))
+        pipeline.wait()
+        first = pipeline.pending
+        self.assertIsNotNone(first)
+        pipeline.submit(tone(1))  # this translation fails, so the old sentence must survive
+        pipeline.wait()
+        self.assertEqual(pipeline.pending, first)
+
+    def test_replacing_an_unsent_preview_is_reported(self):
+        pipeline = self.make(*self.replies()[:2], *self.replies()[:2])
         pipeline.preview = True
         pipeline.submit(tone(1))
         pipeline.wait()
         pipeline.submit(tone(1))
-        self.assertTrue(any("not sent" in text for kind, text in self.events if kind == "status"))
         pipeline.wait()
+        self.assertTrue(any(kind == "error" and "replaced" in text for kind, text in self.events))
 
     def test_discarded_sentence_is_never_played(self):
         pipeline = self.make(*self.replies())
