@@ -101,7 +101,8 @@ Run `run.bat`. Hold **F9**, speak Malayalam, release; the English is spoken righ
 **F10** stops the voice or discards a sentence.
 
 Tick "Hands-free" to speak without a key: a pause of about a second ends the sentence.
-Tick "read before sending" to check the English first, then press **F8** to send it.
+Tick "read before sending" to check the English first, then press **F8** to send it. An unsent sentence
+stays until a newer one has been translated; then it is replaced and the window log says so.
 
 Put your job role, names and technical terms in `context.txt` before a meeting.
 
@@ -152,6 +153,17 @@ The code is free to read and run. It calls Sarvam AI, which is billed to your ow
   other side you are using a translator. Check that an interviewer allows it.
 - Without VB-CABLE the app runs in test mode and plays English on your speakers.
 - Your audio and text are sent to Sarvam AI for processing, and use is billed to your account.
+
+## Status and known limits
+
+- Tried by the author on Windows with Malayalam only; no benchmark numbers or demo recording are published yet.
+- The Evaluation Lab keeps Malayalam vowel signs and the virama when scoring, so words that differ by a
+  vowel sign count as different (covered by tests).
+- Only one unsent preview is kept; a newer sentence replaces it rather than queueing.
+- The meaning score is a model's opinion, not proof of a correct translation.
+- The automatic test workflow (`.github/workflows/tests.yml`) is not on GitHub yet; run the tests locally
+  with the command under "Tests".
+- Check that an employer or interviewer allows a translation tool, and tell them the voice is generated.
 
 ## License
 
