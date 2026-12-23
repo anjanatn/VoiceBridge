@@ -2,7 +2,23 @@
 
 Speak Malayalam; the other people in your meeting hear English.
 
-    mic -> Sarvam speech-to-text -> Sarvam translation -> Sarvam voice -> virtual cable -> Meet/Zoom/Teams
+![How VoiceBridge works](docs/how-it-works.gif)
+
+*The animation is an illustration of the flow, not a screen recording.*
+
+## How it works
+
+1. **Mic**: you hold F9 and speak Malayalam (or turn on hands-free and just speak).
+2. **Speech to text**: your recording is sent to Sarvam AI, which writes down the Malayalam.
+3. **Translate**: Sarvam AI translates that text into English. Your job role and terms from `context.txt` help it choose the right words.
+4. **Voice**: Sarvam AI turns the English into speech. By default it is a standard voice; with a
+   cloned voice (see below) the English sounds like the speaker.
+5. **Meeting**: the speech is played into a virtual audio cable (VB-CABLE). In Meet, Zoom or Teams you
+   choose **CABLE Output** as your microphone, so the others hear the English as if you said it.
+
+Everything is in the `voicebridge/` folder: `app.py` (window and keys), `audio.py` (recording and playback),
+`pipeline.py` (the steps above), `sarvam.py` (the Sarvam AI calls), `clone.py` (voice copying).
+
 
 ## Setup
 
@@ -26,7 +42,7 @@ Tick "read before sending" to check the English first, then press **F8** to send
 
 Put your job role, names and technical terms in `context.txt` before a meeting.
 
-## Speak in your own voice
+## Speak in your own voice, or in the voice of a reference speaker
 
 Run `.\run.bat --clone-voice`, read the text aloud, and confirm the upload. Your recording is sent to
 Sarvam AI and saved as a voice on your account. To use an existing recording of the speaker instead (a clear .wav, 10-30 seconds, Malayalam is fine), run
