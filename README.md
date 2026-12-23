@@ -1,8 +1,12 @@
-# VoiceBridge
+# VoiceBridge: real-time Malayalam to English voice translator for meetings and interviews
 
-Speak Malayalam; the other people in your meeting hear English.
+**VoiceBridge is an open-source, real-time speech-to-speech translator.** You speak Malayalam; the other
+people in your Google Meet, Zoom or Microsoft Teams call hear English, spoken in your own cloned voice. It
+uses [Sarvam AI](https://www.sarvam.ai) for Malayalam speech recognition, translation and text-to-speech,
+and runs on Windows with a virtual microphone (VB-CABLE). It can also be set up for other Indian languages
+such as Hindi, Tamil and Telugu.
 
-![How VoiceBridge works](docs/how-it-works.gif)
+![VoiceBridge: speak Malayalam, the meeting hears English (animated diagram of microphone, speech recognition, translation, voice and meeting)](docs/how-it-works.gif)
 
 *The animation is an illustration of the flow, not a screen recording.*
 
@@ -122,6 +126,23 @@ To go back to the standard voice, clear `CLONE_VOICE_ID` in `.env` and set `OWN_
   last one plays, and handles long recordings and long text in parallel. Details are in the same file.
 - **Demo:** [docs/DEMO.md](docs/DEMO.md) is a step-by-step guide to recording a mock interview where you
   speak Malayalam and the interviewer hears English. A real recording is not in the repo yet.
+
+## Questions people ask
+
+**Can I speak Malayalam in a Zoom, Google Meet or Teams interview and have the other person hear English?**
+Yes, that is what VoiceBridge is for. Set the microphone in the meeting app to the virtual cable (CABLE Output).
+
+**Is there a Malayalam speech-to-speech translator that works in any meeting app?**
+VoiceBridge works through a virtual microphone, so it does not depend on the meeting app or on anyone's plan.
+
+**Does it translate other Indian languages?**
+The language you speak is a setting (Hindi, Tamil, Telugu and more); only Malayalam has been tried by the author.
+
+**Does it sound like me?**
+Yes, if you save your voice with `--clone-voice`; the English is spoken in the cloned voice.
+
+**Is it free?**
+The code is free to read and run. It calls Sarvam AI, which is billed to your own account.
 
 ## Good to know
 
