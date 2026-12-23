@@ -9,7 +9,7 @@ from pynput import keyboard
 from . import audio
 from .config import ROOT
 from .pipeline import Pipeline
-from .sarvam import Sarvam
+from .sarvam import LANGUAGES, Sarvam
 
 
 def output_devices(config):
@@ -63,18 +63,19 @@ def run(config):
         messagebox.showerror("VoiceBridge", f"Could not open audio devices:\n{error}")
         return
 
-    pipeline = Pipeline(Sarvam(config.api_key, voice_id=config.clone_voice_id), config, devices, emit)
+    pipeline = Pipeline(Sarvam(config.api_key, voice_id=config.clone_voice_id, language=config.source_language), config, devices, emit)
     talk, send, stop = (k.upper() for k in (config.talk_key, config.send_key, config.stop_key))
 
     status = tk.StringVar(value="Ready.")
     preview = tk.BooleanVar(value=False)
     hands_free = tk.BooleanVar(value=config.hands_free)
     heading = tk.StringVar()
+    language = LANGUAGES.get(config.source_language, config.source_language)
 
     def apply_hands_free():
         recorder.set_hands_free(hands_free.get())
-        heading.set((f"Just speak Malayalam   |   {stop} stops" if hands_free.get()
-                     else f"Hold {talk} and speak Malayalam   |   {stop} stops"))
+        heading.set((f"Just speak {language}   |   {stop} stops" if hands_free.get()
+                     else f"Hold {talk} and speak {language}   |   {stop} stops"))
         status.set("Listening..." if hands_free.get() else "Ready.")
 
     tk.Label(root, textvariable=heading, font=("Segoe UI", 12, "bold")).pack(pady=(10, 4))

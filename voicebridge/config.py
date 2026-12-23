@@ -32,6 +32,7 @@ class Config:
     hands_free: bool
     silence_seconds: float
     clone_voice_id: str
+    source_language: str = "ml-IN"
 
 
 def load(root: Path = ROOT) -> Config:
@@ -60,4 +61,5 @@ def load(root: Path = ROOT) -> Config:
         hands_free=get("HANDS_FREE", "false").lower() in ("1", "true", "yes", "on"),
         silence_seconds=float(get("SILENCE_SECONDS") or 1.0),
         clone_voice_id=get("CLONE_VOICE_ID"),
+        source_language=get("SOURCE_LANGUAGE", "ml-IN"),
     )

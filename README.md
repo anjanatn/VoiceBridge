@@ -20,6 +20,17 @@ Everything is in the `voicebridge/` folder: `app.py` (window and keys), `audio.p
 `pipeline.py` (the steps above), `sarvam.py` (the Sarvam AI calls), `clone.py` (voice copying).
 
 
+## Other languages
+
+Malayalam is the default, but the language you speak is a setting. In `.env` set `SOURCE_LANGUAGE` to
+another code, for example `hi-IN` (Hindi), `ta-IN` (Tamil), `te-IN` (Telugu), `kn-IN` (Kannada),
+`bn-IN` (Bengali), `mr-IN` (Marathi), `gu-IN` (Gujarati), `pa-IN` (Punjabi) or `od-IN` (Odia). The window
+heading, the speech recognition and the translation prompt all follow it. The other side still hears
+English. To add a language, add its Sarvam code to `LANGUAGES` in `voicebridge/sarvam.py`. Only Malayalam
+has been tried by the author; check the other languages against Sarvam's supported list. Making the
+*listening* language selectable too (for example English in, Hindi out) would need changes in `sarvam.py`
+and `pipeline.py`.
+
 ## Setup
 
 In a PowerShell terminal, type `.\` before the script names (`.\run.bat`).
