@@ -33,6 +33,7 @@ class Config:
     silence_seconds: float
     clone_voice_id: str
     source_language: str = "ml-IN"
+    own_voice_only: bool = True
 
 
 def load(root: Path = ROOT) -> Config:
@@ -62,4 +63,5 @@ def load(root: Path = ROOT) -> Config:
         silence_seconds=float(get("SILENCE_SECONDS") or 1.0),
         clone_voice_id=get("CLONE_VOICE_ID"),
         source_language=get("SOURCE_LANGUAGE", "ml-IN"),
+        own_voice_only=get("OWN_VOICE_ONLY", "true").lower() in ("1", "true", "yes", "on"),
     )

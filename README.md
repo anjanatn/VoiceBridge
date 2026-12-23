@@ -85,6 +85,10 @@ Put your job role, names and technical terms in `context.txt` before a meeting.
 
 ## Speak in your own voice, or in the voice of a reference speaker
 
+By default (`OWN_VOICE_ONLY=true` in `.env`) the English is spoken **only** in a cloned voice, yours or a
+reference speaker's, and never in a standard voice. VoiceBridge will not start until one is saved, and shows
+how to create it. Set `OWN_VOICE_ONLY=false` to allow the standard voice again.
+
 Run `.\run.bat --clone-voice`, read the text aloud, and confirm the upload. Your recording is sent to
 Sarvam AI and saved as a voice on your account. To use an existing recording of the speaker instead (a clear .wav, 10-30 seconds, Malayalam is fine), run
 `.\run.bat --clone-voice-file path\to\speaker.wav`. Only use voices you have permission to copy.

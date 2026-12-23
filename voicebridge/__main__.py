@@ -59,6 +59,15 @@ def main() -> None:
         from .clone import clone_voice_from_file
         clone_voice_from_file(config, args.clone_voice_file)
         return
+    if config.own_voice_only and not config.clone_voice_id:
+        message = ("No voice saved yet. VoiceBridge speaks only in your own voice (or a reference speaker's).\n\n"
+                   "Run  run.bat --clone-voice  (record yourself) or\n"
+                   "run.bat --clone-voice-file speaker.wav  (use a recording), then start it again.\n\n"
+                   "To allow the standard voice, set OWN_VOICE_ONLY=false in .env.")
+        from tkinter import Tk, messagebox
+        Tk().withdraw()
+        messagebox.showerror("VoiceBridge", message)
+        sys.exit(message)
     from .app import run
     run(config)
 
