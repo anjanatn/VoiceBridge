@@ -56,6 +56,9 @@ in a high-stakes meeting such as an interview:
   to the log, and cloning asks for confirmation before anything is uploaded.
 - **Built for Indian languages.** Sarvam AI's models are made for Indian speech, accents and
   code-mixing, and the language you speak is a setting (see "Other languages").
+- **Tested in noisy places.** The author tried it in a noisy environment and reports that it worked
+  perfectly there. This is the author's own test, not a measured benchmark; results depend on your
+  microphone, so a headset mic close to your mouth is still the best choice.
 - **Safe to try.** Without VB-CABLE it runs in test mode and plays the English on your speakers.
 
 ## Setup
