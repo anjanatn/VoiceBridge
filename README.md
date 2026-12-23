@@ -95,6 +95,16 @@ Sarvam AI and saved as a voice on your account. To use an existing recording of 
 Clear `CLONE_VOICE_ID` in `.env` to go back to the
 standard voice; delete the saved voice in the Sarvam dashboard.
 
+## Benchmarks, speed and a demo
+
+- **Measure it:** `.\run.bat --benchmark samples` reports speech recognition accuracy (word and
+  character error rate), translation score and the time each stage takes on your own recordings.
+  See [docs/benchmarks/](docs/benchmarks/README.md). No results are published yet; run it on your samples.
+- **Speed:** the app logs the time of every stage per sentence, translates the next sentence while the
+  last one plays, and handles long recordings and long text in parallel. Details are in the same file.
+- **Demo:** [docs/DEMO.md](docs/DEMO.md) is a step-by-step guide to recording a mock interview where you
+  speak Malayalam and the interviewer hears English. A real recording is not in the repo yet.
+
 ## Good to know
 
 - Use headphones, so the mic does not pick up the meeting.

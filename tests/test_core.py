@@ -140,5 +140,23 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.played, [])
 
 
+class BenchmarkTests(unittest.TestCase):
+    def test_error_rates_and_score(self):
+        from voicebridge import benchmark
+        self.assertEqual(benchmark.wer("a b c d", "a b c d"), 0)
+        self.assertEqual(benchmark.wer("a b c d", "a x c d"), 0.25)
+        self.assertAlmostEqual(benchmark.cer("abcd", "abxd"), 0.25)
+        self.assertEqual(round(benchmark.chrf("hello world", "hello world")), 100)
+        self.assertLess(benchmark.chrf("hello world", "goodbye moon"), 40)
+
+    def test_long_text_clips_stay_in_order(self):
+        client = Sarvam("k", None)
+        client._speak_standard = lambda piece, speaker, pace: piece.encode()
+        text = " ".join(f"Sentence number {i} is here." for i in range(300))
+        clips = client.speak(text, "s")
+        self.assertGreater(len(clips), 1)
+        self.assertEqual(b" ".join(clips).decode(), text)
+
+
 if __name__ == "__main__":
     unittest.main()

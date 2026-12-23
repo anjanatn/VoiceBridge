@@ -2,6 +2,7 @@
 import base64
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
@@ -83,6 +84,10 @@ class Sarvam:
                     raise SarvamError(f"Sarvam error {status}: {response.text[:300]}")
             time.sleep(0.8)
 
+    def transcribe_all(self, chunks: list) -> str:
+        """Transcribe the pieces of a long recording side by side, then join them in order."""
+        return " ".join(p for p in self._map(self.transcribe, chunks) if p)
+
     def transcribe(self, wav: bytes) -> str:
         data = self._post(
             "/speech-to-text",
@@ -115,23 +120,31 @@ class Sarvam:
     def speak(self, text: str, speaker: str, pace: float = 1.0) -> list:
         """Return a list of WAV byte strings for the text."""
         if self.voice_id:
-            return [self._speak_cloned(p, pace) for p in split_text(text, CLONE_LIMIT)]
-        clips = []
-        for piece in split_text(text):
-            data = self._post(
-                "/text-to-speech",
-                json={
-                    "text": piece,
-                    "language_code": "en-IN",
-                    "model": TTS_MODEL,
-                    "speaker": speaker,
-                    "pace": pace,
-                    "speech_sample_rate": 24000,
-                    "output_audio_codec": "wav",
-                },
-            )
-            clips.append(base64.b64decode(data["audios"][0]))
-        return clips
+            return self._map(lambda p: self._speak_cloned(p, pace), split_text(text, CLONE_LIMIT))
+        return self._map(lambda piece: self._speak_standard(piece, speaker, pace), split_text(text))
+
+    @staticmethod
+    def _map(function, items) -> list:
+        """Run the calls for long text side by side (order kept) instead of one after another."""
+        if len(items) < 2:
+            return [function(i) for i in items]
+        with ThreadPoolExecutor(max_workers=min(4, len(items))) as pool:
+            return list(pool.map(function, items))
+
+    def _speak_standard(self, piece: str, speaker: str, pace: float) -> bytes:
+        data = self._post(
+            "/text-to-speech",
+            json={
+                "text": piece,
+                "language_code": "en-IN",
+                "model": TTS_MODEL,
+                "speaker": speaker,
+                "pace": pace,
+                "speech_sample_rate": 24000,
+                "output_audio_codec": "wav",
+            },
+        )
+        return base64.b64decode(data["audios"][0])
 
     def _speak_cloned(self, text: str, pace: float) -> bytes:
         fields = {"voice_id": self.voice_id, "text": text, "language_code": "en-IN",

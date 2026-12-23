@@ -28,12 +28,17 @@ def selftest(config) -> None:
     print("Speech-to-text reply:", client.transcribe(clip))
 
 
+from .sarvam import Sarvam
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="voicebridge")
     parser.add_argument("--check", action="store_true", help="list audio devices")
     parser.add_argument("--selftest", action="store_true", help="test the API key and services")
     parser.add_argument("--clone-voice", action="store_true", help="copy your own voice")
     parser.add_argument("--clone-voice-file", metavar="WAV", help="copy the voice in a reference .wav recording")
+    parser.add_argument("--benchmark", metavar="FOLDER", help="measure accuracy and delay on your recordings")
+    parser.add_argument("--repeat", type=int, default=1, help="times to run each sample in --benchmark")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     config = config_module.load()
@@ -43,13 +48,18 @@ def main() -> None:
         return
     if not config.api_key:
         message = "No API key. Copy .env.example to .env and set SARVAM_API_KEY."
-        if not (args.selftest or args.clone_voice or args.clone_voice_file):
+        if not (args.selftest or args.clone_voice or args.clone_voice_file or args.benchmark):
             from tkinter import Tk, messagebox
             Tk().withdraw()
             messagebox.showerror("VoiceBridge", message)
         sys.exit(message)
     if args.selftest:
         selftest(config)
+        return
+    if args.benchmark:
+        from . import benchmark
+        client = Sarvam(config.api_key, voice_id=config.clone_voice_id, language=config.source_language)
+        benchmark.run(client, config, args.benchmark, args.repeat, "docs/benchmarks/latest.md")
         return
     if args.clone_voice:
         from .clone import clone_voice
